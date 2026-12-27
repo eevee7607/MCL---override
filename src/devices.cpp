@@ -11,9 +11,12 @@ pros::MotorGroup right_motor_group({4, 3, 2}, pros::MotorGears::blue);
 // pros::Distance front_left_distance(0);
 // double front_left_distance_offset = 0.0;
 
+pros::MotorGroup cascadeDown{-6, 5};
+pros::MotorGroup cascade{ 5, -6, 10}; // port 10 is also the toggle motor below. flip to -10 if it fights 5/6
+pros::Motor toggle{-10};
 
-pros::Motor bottom_intake(-10, pros::MotorGears::blue);
-pros::Motor top_intake(9, pros::MotorGears::blue);
+pros::Distance backward_distance_sensor(14);
+pros::Distance clawdistance(12);
 
 
 // drivetrain settings
@@ -92,7 +95,5 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 pros::adi::AnalogIn potentiometer ('A'); // Auton selector
 
-pros::adi::Pneumatics scraper_piston = pros::adi::Pneumatics('G', false);
-pros::adi::Pneumatics descore = pros::adi::Pneumatics('F', false);
-pros::adi::Pneumatics middlescore_piston = pros::adi::Pneumatics('H', false);
-pros::adi::Pneumatics top_score = pros::adi::Pneumatics('E', true);
+pros::adi::Pneumatics claw = pros::adi::Pneumatics('H', true);
+pros::adi::Pneumatics roofToggle = pros::adi::Pneumatics('G', false);

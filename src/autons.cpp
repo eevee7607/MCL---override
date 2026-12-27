@@ -3,6 +3,520 @@
 #include "lemlib/chassis/odom.hpp"
 #include "intake.h"
 
+void loader3pin(){
+    roofToggle.toggle();
+    chassis.setPose(73, 0, 0); 
+    
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
+              // heading must be the real field heading (0 = facing far wall)
+    distanceReset(BACK, NONE, NONE, NONE);
+    pros::delay(200);
+    //put preload in goal 
+    chassis.moveToPoint(73, 23.9, 700);     // close, far, right, left wall sensors
+    cascade.move_absolute(-420, 127);  
+    chassis.turnToPoint(99, 31.8, 700);
+    chassis.moveToPoint(99, 31.8, 800);   
+    chassis.waitUntilDone();
+    cascade.move_absolute(-100, 127);
+    pros::delay(200);
+    claw.toggle();
+    roofToggle.toggle();
+    pros::delay(200);
+    //distanceReset(BACK, NONE, RIGHT, NONE); 
+    //1st pin scored going to 2nd
+    
+    chassis.moveToPoint(86.2, 31.8, 900, {.forwards = false});   
+    chassis.turnToPoint(92.3, 45, 700);
+    cascade.move_absolute(50, 127);
+    chassis.moveToPoint(92.3, 45, 900, {.maxSpeed = 80});
+    chassis.moveToPoint(96.3, 48.77, 650);
+    chassis.waitUntilDone();
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-600, 127);  
+    chassis.turnToPoint(111, 31.7, 600);
+    chassis.moveToPoint(111, 31.7, 800);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-260, 127);  
+    pros::delay(250);
+    claw.toggle();
+    chassis.moveToPoint(106, 45.32, 1000, {.forwards = false});
+    cascade.move_absolute(50, 127);  
+    chassis.turnToPoint(124.33, 37, 700);
+    chassis.moveToPoint(124.33, 37, 900, {.maxSpeed = 80});
+    chassis.moveToPoint(129, 33, 700, {.maxSpeed = 50});
+    //getting 3rd done
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-850, 127);  
+    chassis.turnToPoint(112, 20, 750);
+    chassis.moveToPoint(112, 20, 850);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-600, 127);  
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    /**/
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+void skills2(){
+    
+    chassis.setPose(73, 0, 0); 
+    roofToggle.toggle();
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
+              // heading must be the real field heading (0 = facing far wall)
+    distanceReset(BACK, NONE, NONE, NONE);
+    pros::delay(200);
+    //put preload in goal 
+    chassis.moveToPoint(73, 25, 700);     // close, far, right, left wall sensors
+    cascade.move_absolute(-420, 127);  
+    chassis.turnToPoint(103.9, 33.5, 700);
+    chassis.moveToPoint(103.9, 33.5, 800, {.maxSpeed = 44});   
+    chassis.waitUntilDone();
+    pros::delay(300);
+    cascade.move_absolute(-100, 127);
+    pros::delay(200);
+    claw.toggle();
+    roofToggle.toggle();
+    pros::delay(200);
+    //distanceReset(BACK, NONE, RIGHT, NONE); 
+    //1st pin scored going to 2nd
+    
+    chassis.moveToPoint(85, 34.5, 900, {.forwards = false});   
+    chassis.turnToPoint(92.5, 44, 700);
+    cascade.move_absolute(50, 127);
+    chassis.moveToPoint(92, 43.5, 900, {.minSpeed = 35});
+    //autisticAutoClamp();
+    chassis.moveToPoint(95, 47.2, 600, {.maxSpeed = 10});
+    chassis.waitUntilDone();
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    //move to goal
+    cascade.move_absolute(-600, 127);  
+    chassis.turnToPoint(112.5, 33, 600);
+    chassis.moveToPoint(112.5, 33, 800);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-260, 127);  
+    pros::delay(250);
+    claw.toggle();
+    //move to 3rd pin
+    
+    chassis.moveToPoint(113, 50, 1000, {.forwards = false});
+    
+    cascade.move_absolute(50, 127);  
+
+    
+    chassis.turnToPoint(124.5, 40.4, 700);
+    chassis.moveToPoint(124.5, 40.4, 900);
+    //autisticAutoClamp();
+    chassis.moveToPoint(130.2, 39.4, 800, {.maxSpeed = 35});
+
+    
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    chassis.turnToPoint(113, 22.5, 700);
+    cascade.move_absolute(-950, 127);  
+    chassis.moveToPoint(113, 22.5, 700);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-760, 127);  
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(500);
+    //xcore
+
+    
+    chassis.moveToPoint(146.75, 22.5, 1000, {.forwards = false});
+    
+    cascade.move_absolute(0, 127);  
+    
+    chassis.turnToPoint(148.13, 0, 700);
+    chassis.moveToPoint(148, 5, 800);
+    chassis.moveToPoint(148, 0, 800, {.maxSpeed = 40});
+    chassis.waitUntilDone();
+    pros::delay(2000);
+    claw.toggle();
+    chassis.moveToPoint(146.75, 22.5, 1000, {.forwards = false});
+    chassis.turnToPoint(73, 73, 2000);
+    cascade.move_absolute(-800, 127);  
+    chassis.moveToPoint(73, 73, 4000, {.maxSpeed = 50});
+    chassis.waitUntilDone();
+    pros::delay(1000);
+    cascade.move_absolute(-300, 127);  
+    pros::delay(500);
+    claw.toggle();
+    
+
+
+    
+   
+
+
+
+
+    /*
+    //getting 3rd done
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-850, 127);  
+    chassis.turnToPoint(109, 18, 750);
+    chassis.moveToPoint(109, 18, 850);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-600, 127);  
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    /**/
+    
+
+
+
+
+}
+void test(){
+    chassis.setPose(0,0,0);
+    claw.toggle();
+   autoClamp();
+}
+void skills() {
+    
+    //goes to the goal to place first pin
+    chassis.setPose(0,0,0);
+    cascade.set_zero_position(0);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    
+    toggle.move(-127);
+    pros::delay(375);
+    toggle.move(0);
+    cascade.move_absolute(-420, 127);
+    chassis.moveToPoint(25,22,1200, {.maxSpeed = 70});
+    chassis.waitUntilDone();
+    pros::delay(200);
+    cascade.move_absolute(-100, 127);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(100);
+    //1st pin done
+
+    //moving to the first wall pin
+    chassis.moveToPoint(11,23,500, {.forwards = false});
+    chassis.turnToPoint(32,10,500);
+    cascade.move_absolute(100, -127);
+    chassis.moveToPoint(33,7.7,900, {.maxSpeed = 70});
+    chassis.swingToPoint(35, 1, lemlib::DriveSide::RIGHT, 800);//swing to pin
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    pros::delay(100);
+    //has the first wall pin, going to goal
+    cascade.move_absolute(-500, 127);
+    chassis.turnToHeading(90, 700);//after grabbing 2nd pin
+    chassis.moveToPoint(18.5, 11, 700, {.forwards = false});
+    chassis.turnToPoint(26, 18, 500);
+    chassis.moveToPoint(26, 18, 600); //movetogoal
+    chassis.waitUntilDone();
+    cascade.move_absolute(-300, 127);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(300);
+    //chassis.moveToPoint(100, 19.8, 1000, {.maxSpeed = 65});oPoint(14.4, 7.7, 700, {.forwards = false});
+    //2nd pin done
+
+    
+
+    chassis.turnToPoint(-4.21, 1, 600);
+    cascade.move_absolute(0, -127);
+    chassis.moveToPoint(-4.21, 1, 1000 ,{.maxSpeed = 70});
+    chassis.turnToPoint(-6, -3, 700);
+    chassis.moveToPoint(-6, -3, 700);
+    chassis.swingToHeading(180, lemlib::DriveSide::LEFT, 800);
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    chassis.turnToHeading(-90, 700);
+    cascade.move_absolute(-1100, 127);
+    chassis.moveToPoint(-4, -2, 700, {.forwards = false});
+    chassis.turnToPoint(25, 23, 700);
+    
+    chassis.moveToPoint(25, 23, 1200);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-600, 127);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(200);
+    chassis.moveToPoint(0, 24, 1000, {.forwards = false});
+    chassis.turnToPoint(0, 60, 1000);
+    chassis.moveToPoint(0, 60, 2000);
+
+    
+
+
+    
+    /*
+    chassis.turnToHeading(-90, 700);
+    chassis.moveToPoint(0, -5.1, 800, {.forwards = false});
+    cascade.move_absolute(-600, 127);
+    chassis.turnToPoint(-15.5, 5.5, 600);
+    chassis.moveToPoint(-15.5, 5.5, 700);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-400, 127);
+    pros::delay(300);
+    claw.toggle();
+    */
+    /*
+    
+    //getting 2nd wall pin
+    
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    chassis.turnToHeading(-90, 1000);
+
+    //going to goal
+    chassis.moveToPoint(-11, -4.5, 800);
+    cascade.move_absolute(-600, 127);
+    chassis.turnToHeading(0, 500);
+    chassis.moveToPoint(-25, 9.5, 800);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-200, 80);
+    //pros::delay(200);
+    //claw.toggle();
+
+    */
+
+
+    
+
+
+}
+
+void loaderSide() {
+    
+    //goes to the goal to place first pin
+    roofToggle.toggle();
+    chassis.setPose(0,0,0);
+    cascade.set_zero_position(0);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    
+    // toggle.move(-127);
+    pros::delay(200);
+    // toggle.move(0);
+    
+    cascade.move_absolute(-420, 127);
+    chassis.moveToPoint(0,22,1200);
+    chassis.turnToPoint(25,19,1200);
+    chassis.moveToPoint(25,19,1200, {.maxSpeed = 60});
+    chassis.waitUntilDone();
+    pros::delay(200);
+    cascade.move_absolute(-100, 127);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(100);
+    //1st pin done
+
+    //moving to the first wall pin
+    chassis.moveToPoint(11,23,500, {.forwards = false});
+    chassis.turnToPoint(32,10,500);
+    cascade.move_absolute(100, -127);
+    chassis.moveToPoint(33,7.7,900, {.maxSpeed = 70});
+    chassis.swingToPoint(35, 1, lemlib::DriveSide::RIGHT, 800);//swing to pin
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    pros::delay(100);
+    //has the first wall pin, going to goal
+    cascade.move_absolute(-500, 127);
+    chassis.turnToHeading(90, 700);//after grabbing 2nd pin
+    chassis.moveToPoint(18.5, 11, 700, {.forwards = false});
+    chassis.turnToPoint(26, 18, 500);
+    chassis.moveToPoint(26, 18, 600); //movetogoal
+    chassis.waitUntilDone();
+    cascade.move_absolute(-300, 127);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(300);
+    chassis.moveToPoint(14.4, 7.7, 700, {.forwards = false});
+    //2nd pin done
+
+    
+
+    chassis.turnToPoint(-4.21, 1, 600);
+    cascade.move_absolute(0, -127);
+    chassis.moveToPoint(-4.21, 1, 1000 ,{.maxSpeed = 70});
+    chassis.turnToPoint(-6, -3, 700);
+    chassis.moveToPoint(-6, -3, 700);
+    chassis.swingToHeading(180, lemlib::DriveSide::LEFT, 800);
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    chassis.turnToHeading(-90, 700);
+    chassis.moveToPoint(-4, -2, 700, {.forwards = false});
+    chassis.turnToPoint(-15.1, 6.2, 700);
+    cascade.move_absolute(-400, 127);
+    chassis.moveToPoint(-15.1, 6.2, 700);
+    chassis.waitUntilDone();
+    
+    pros::delay(300);
+    claw.toggle();
+
+    
+    /*
+    chassis.turnToHeading(-90, 700);
+    chassis.moveToPoint(0, -5.1, 800, {.forwards = false});
+    cascade.move_absolute(-600, 127);
+    chassis.turnToPoint(-15.5, 5.5, 600);
+    chassis.moveToPoint(-15.5, 5.5, 700);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-400, 127);
+    pros::delay(300);
+    claw.toggle();
+    */
+    /*
+    
+    //getting 2nd wall pin
+    
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    chassis.turnToHeading(-90, 1000);
+
+    //going to goal
+    chassis.moveToPoint(-11, -4.5, 800);
+    cascade.move_absolute(-600, 127);
+    chassis.turnToHeading(0, 500);
+    chassis.moveToPoint(-25, 9.5, 800);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-200, 80);
+    //pros::delay(200);
+    //claw.toggle();
+
+    */
+
+
+    
+
+
+}
+
+void farSide(){
+    //score first pin
+    roofToggle.toggle();
+    chassis.setPose(0,0,0);
+    cascade.set_zero_position(0);
+    //cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    //toggle.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    // toggle.move(-110);
+    pros::delay(100);   //was 700
+    // toggle.move(0);
+    
+    
+    // chassis.moveToPoint(0, 6.5, 700);
+    cascade.move_absolute(-420, 127);
+    // chassis.turnToPoint(-16,6.5,600);
+    chassis.moveToPoint(0,16,600); //dont increase minspeed
+    chassis.turnToPoint(-10,10,500);
+    chassis.moveToPoint(-10.5,10,700); //dont increase minspeed
+    chassis.waitUntilDone();
+    roofToggle.toggle();
+
+    
+    cascade.move_absolute(-100, 127);
+    pros::delay(350);
+    claw.toggle();
+    pros::delay(100);
+
+    
+
+    //get wall pin
+    chassis.moveToPoint(0,8,700, {.forwards = false});
+    cascade.move_absolute(0,127);
+    chassis.turnToPoint(-11,-3,400);
+    cascade.move_absolute(0, 127);
+    chassis.moveToPoint(-11,-3,800, {.maxSpeed = 70});
+    chassis.swingToPoint(-14, -1, lemlib::DriveSide::LEFT, 670, {.forwards = false, .maxSpeed = 70});//swing to pin
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    
+
+    //has pin, going to goal
+    cascade.move_absolute(-700, 127);
+    chassis.turnToHeading(-115, 700);//after grabbing 2nd pin
+    chassis.moveToPoint(3, 4, 700, {.forwards = false, .minSpeed = 10});
+    chassis.turnToHeading(-275, 700);//after grabbing 2nd pin
+    chassis.moveToPoint(25.5, 22.5, 750); //movetogoal
+    chassis.waitUntilDone();
+    cascade.move_absolute(-250, 80);
+    pros::delay(400);
+    claw.toggle();
+    pros::delay(100);
+
+    //getting second wall pin
+    chassis.moveToPoint(7.2, 19.3, 500, {.forwards = false});
+    cascade.move_absolute(0, 127);
+    //chassis.turnToHeading(-230, 700);
+    chassis.turnToPoint(34, 5.5, 500);
+    chassis.moveToPoint(34, 5.5, 1000, {.maxSpeed = 70});
+    chassis.swingToHeading(-175, lemlib::DriveSide::RIGHT, 800);
+    chassis.waitUntilDone();
+    claw.toggle();
+    // chassis.turnToPoint(34.5, -1, 700);
+    // chassis.turnToPoint(28, 4, 600, {.minSpeed = 50});
+    // chassis.turnToHeading(-180, 500);
+    // claw.toggle();
+    // chassis.moveToPoint(28.5, 9, 850, {.maxSpeed = 100});
+    // //chassis.swingToPoint(38, -2, lemlib::DriveSide::LEFT, 1000);
+    // chassis.swingToHeading(195, lemlib::DriveSide::RIGHT, 890);
+    // chassis.waitUntilDone();
+    // claw.toggle();
+    // //Has pin going to goal
+    // pros::delay(300);
+    // cascade.move_absolute(-600, 127);
+    //Backed out
+    pros::delay(200);
+    chassis.turnToHeading(95,600);
+    chassis.moveToPoint(13.1, 9.9, 700, {.forwards = false});
+    cascade.move_absolute(-500, 127);
+    chassis.turnToPoint(-14.69, 7.4, 600);
+    chassis.moveToPoint(-2.8, 3, 300, {.minSpeed = 90});
+    chassis.moveToPoint(-16.69, 7, 750, {.maxSpeed = 90});
+    chassis.waitUntilDone();
+    cascade.move_absolute(-250, 80);
+    pros::delay(200);
+    claw.toggle();
+
+    // chassis.moveToPoint(3,8,700, {.forwards = false});
+    // cascade.move_absolute(0, 127);
+    // chassis.turnToHeading(327, 300);
+    // chassis.moveToPoint(-21.67, 29.9, 1500, {.maxSpeed = 40});
+    // chassis.waitUntilDone();
+    // claw.toggle();
+    // cascade.move_absolute(-100, 127);
+
+    // // //scoring
+    // // chassis.turnToHeading(180, 1000);
+
+   
+}
+
+
 // void distanceResetLeft() {
 
 //         double leftDist = left_distance.get() / 25.4;
@@ -21,7 +535,7 @@
 //         printf("Global X: %.2f, Global Y: %.2f\n", globalX, globalY);
 
 // }
-
+/*
 void skills() {
     chassis.setPose(-13, -47, -90);
     descore.set_value(true);
@@ -167,508 +681,4 @@ void skills() {
 
 }
 
-
-void test() {
-    chassis.setPose(0, 0, 0);
-    chassis.moveToPoint(0, 24, 1000);
-    chassis.waitUntilDone();
-    chassis.turnToPoint(-24, 24, 700);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(-24, 24, 1000);
-    chassis.waitUntilDone();
-    /*
-    chassis.setPose(24, -48, 0);
-    chassis.moveToPoint(24, -24, 3000);
-    chassis.waitUntilDone();
-    // intake.store(40);
-    // distanceResetLeft();
-    // pros::delay(100000);
-    */
-}
-
-void right() {
-    chassis.setPose(0, 0, 0);           //move to balls and intake balls
-    chassis.moveToPoint(0, 29, 800);
-    chassis.waitUntilDone();
-    chassis.turnToHeading(26, 400);
-    chassis.waitUntilDone();
-    bottom_intake.move(127);
-    chassis.moveToPoint(7, 44, 1000, {.maxSpeed=55});
-    chassis.waitUntilDone();
-    bottom_intake.move(0);              //move to bottom center goal
-    chassis.turnToHeading(-59, 4000);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(-1, 50, 4000);
-    chassis.waitUntilDone();
-    chassis.turnToHeading(-59, 4000);
-    bottom_intake.move(-127);           //adjust intake so only one ball comes out at a time
-    pros::delay(500);
-    bottom_intake.move(127);
-    pros::delay(500);
-    bottom_intake.move(-127);           //score balls
-    pros::delay(700);
-    bottom_intake.move(0);
-    pros::delay(100);
-    bottom_intake.move(127);
-    pros::delay(200);
-    bottom_intake.move(0);              //postition in front of match loader
-    chassis.moveToPoint(30, 29, 4000, {.forwards=false});
-    chassis.waitUntilDone();
-    chassis.turnToHeading(-180, 4000);
-    chassis.waitUntilDone();            //piston down and move into match loader
-    scraper_piston.toggle();
-    chassis.turnToPoint(31, 5.5, 500);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(31, 4, 1000, {.minSpeed=65});
-    bottom_intake.move(127);            //intake and adjust at match loader
-    chassis.waitUntilDone();
-    chassis.moveToPoint(31, 7, 500);
-    chassis.waitUntilDone();
-    chassis.turnToHeading(192, 500);
-    chassis.waitUntilDone();
-    bottom_intake.move(0);              //move to long goal and score
-    chassis.moveToPoint(31, 36, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-    chassis.turnToHeading(185, 300);
-    chassis.waitUntilDone();
-    bottom_intake.move(127);
-    top_intake.move(127);
-    pros::delay(3000);
-    bottom_intake.move(0);
-    top_intake.move(0);
-
-
-}
-
-
-//EITHER SCORES 9 BALLS OR 9 ROLLING VIOLATIONSwe k
-//we really need an alligner and horizontal odom
-void right9ball(){
-    chassis.setPose(0, 0, 0);           //move to balls
-    chassis.moveToPoint(0, 28, 800);
-    chassis.waitUntilDone();
-    chassis.turnToHeading(26, 400);
-    chassis.waitUntilDone();
-    bottom_intake.move(127);            //intake 3 balls
-    chassis.moveToPoint(8, 45, 1000, {.maxSpeed=55});
-    chassis.waitUntilDone();
-    bottom_intake.move(0);              //move to 2 balls (under long goal)
-
-    // chassis.turnToHeading(56, 300);
-    chassis.turnToPoint(22, 54, 600);
-    chassis.waitUntilDone();            //intake 2 balls
-    chassis.moveToPoint(22, 54, 600);
-    chassis.waitUntilDone();
-    bottom_intake.move(127);
-    chassis.turnToPoint(26, 53.6, 600);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(26, 53.6, 700);
-    chassis.waitUntilDone();
-    scraper_piston.toggle();
-    // pros::delay(300);                   //move back and position in front of match loader
-    chassis.moveToPoint(10, 46, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-    descore.set_value(true);
-    float longGoalX = 33.3;
-    chassis.turnToPoint(longGoalX, 15, 1000);
-    chassis.waitUntilDone();
-    bottom_intake.move(0);
-    chassis.moveToPoint(longGoalX, 15, 1000);
-    chassis.waitUntilDone();
-    chassis.turnToPoint(longGoalX, 36.5, 1000, {.forwards=false});
-    //chassis.turnToPoint(31, 36, 500, {.forwards = false});
-    chassis.waitUntilDone();            //move to and score on long goal
-    bottom_intake.move(-100);
-    chassis.moveToPoint(longGoalX, 36.5, 500, {.forwards=false});
-    chassis.waitUntilDone();
-    // chassis.turnToHeading(188, 500); //changed from 189-> 190
-    // chassis.waitUntilDone();
-    bottom_intake.move(127);
-    top_intake.move(127);
-    pros::delay(1700);
-    top_intake.move(0);                 //scraper down and move to match loader
-    // scraper_piston.toggle();
-    chassis.turnToPoint(longGoalX, 2, 500);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(longGoalX, 2, 1500, {.minSpeed=65});
-    bottom_intake.move(127);       //intake and adjust at match loader
-    chassis.waitUntilDone();
-
-    for (int i = 0; i < 3; i++) {
-        chassis.moveToPoint(longGoalX, 2, 150, {.forwards=false, .minSpeed=90});
-        chassis.waitUntilDone();
-        chassis.moveToPoint(longGoalX, -2, 150, {.minSpeed=90});
-        chassis.waitUntilDone();
-    }
-
-    chassis.turnToPoint(longGoalX, 36, 500, {.forwards=false});
-    chassis.waitUntilDone();
-    bottom_intake.move(0);              //move to long goal and score
-    chassis.moveToPoint(longGoalX, 36, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-    bottom_intake.move(127);
-    top_intake.move(127);
-    pros::delay(3000);
-    bottom_intake.move(0);
-    top_intake.move(0);
-
-
-
-
-
-
-
-}
-
-
-void left(){
-    chassis.setPose(0, 0, 0);           //move to and intake balls
-    chassis.moveToPoint(0, 29, 1000);
-    chassis.waitUntilDone();
-    chassis.turnToHeading(-25, 500);
-    chassis.waitUntilDone();
-    bottom_intake.move(127);
-    chassis.moveToPoint(-9, 45, 1000, {.maxSpeed=35});
-    chassis.waitUntilDone(); //move to top center goal
-    // chassis.turnToHeading(80, 1000); //tune here
-    chassis.turnToPoint(6, 50, 800, {.forwards=false});
-    chassis.waitUntilDone();
-    bottom_intake.move(0);
-    chassis.moveToPoint(6, 50, 1500, {.forwards=false});
-    chassis.waitUntilDone();
-    chassis.turnToHeading(-142.5, 500);
-    chassis.waitUntilDone();            //score 2-3 balls
-    bottom_intake.move(95);
-    top_intake.move(127);
-    pros::delay(200);
-    bottom_intake.move(0);
-    top_intake.move(0);                 //position in front of match loader
-    chassis.turnToHeading(-135, 400);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(-30, 18, 1500);
-    chassis.waitUntilDone();
-    chassis.turnToHeading(-180, 1000);
-    chassis.waitUntilDone();            //scraper down, move to, and intake from match loader
-    scraper_piston.toggle();
-    pros::delay(200);
-    bottom_intake.move(127);
-    chassis.moveToPoint(-30, 0, 800, {.maxSpeed=100});
-    chassis.waitUntilDone();
-
-    for (int i = 0; i < 3; i++) {
-        chassis.moveToPoint(-30, 3, 150, {.forwards=false, .minSpeed=90});
-        chassis.waitUntilDone();
-        chassis.moveToPoint(-30, 0, 150, {.minSpeed=90});
-        chassis.waitUntilDone();
-    }
-
-
-    // pros::delay(700);            //move to and score on long goal
-    chassis.moveToPoint(-29, 36, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-    bottom_intake.move(127);
-    top_intake.move(127);
-    pros::delay(800);
-    bottom_intake.move(0);
-    top_intake.move(0);
-
-    chassis.turnToPoint(-30, 15, 300);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(-30, 15, 1000);
-    chassis.waitUntilDone();
-
-    chassis.turnToPoint(-40, 27, 300, {.forwards=false});
-    chassis.waitUntilDone();
-    chassis.moveToPoint(-40, 27, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-    chassis.turnToPoint(-40, 50, 300, {.forwards=false});
-    chassis.waitUntilDone();
-    chassis.moveToPoint(-40, 50, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-
-
-
-
-
-
-}
-
-
-
-
-// void mill1right() {
-//     chassis.setPose(0, 0, 0);
-
-//     // chassis.turnToHeading(-40, 4000);
-//     // chassis.waitUntilDone();
-//     // chassis.moveToPoint(-5, 50, 4000);
-//     // chassis.waitUntilDone();
-
-//     chassis.moveToPoint(1, 29, 4000);
-//     chassis.waitUntilDone();
-//     chassis.turnToHeading(31, 4000);
-//     chassis.waitUntilDone();    //move to balls
-//     bottom_intake.move(127);
-//     chassis.moveToPoint(9, 42, 4000, {.maxSpeed=45});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(0);  //intake the balls
-//     chassis.turnToHeading(-40, 4000);
-//     chassis.waitUntilDone();
-//     chassis.moveToPoint(-3, 53, 4000);
-//     // chassis.waitUntilDone();
-//     // bottom_intake.move(-127);
-
-
-
-//     // pros::delay(20);    //score balls in lower goal
-//     //chassis.moveToPoint(0, 24, 4000, {.forwards=false});
-//     // chassis.waitUntilDone();
-//     // chassis.turnToHeading(-21, 4000);
-//     // chassis.waitUntilDone();
-//     // chassis.moveToPoint(0, 24, 4000);
-//     // chassis.waitUntilDone();    //move in front of match loader
-//     // chassis.moveToPoint(0, 24, 4000);
-//     // chassis.waitUntilDone();
-//     // bottom_intake.move(127);
-//     // scraper_piston.toggle();
-//     // pros::delay(20);    //move to and intake match loader
-//     // chassis.moveToPoint(0, 24, 4000);
-//     // chassis.waitUntilDone();
-//     // top_left.toggle();
-// 	// top_right.toggle();
-//     // top_intake.move(127);   //move to and outake top goal
-
-
-
-
-
-// }
-
-void fiveInch() {
-    chassis.setPose(0, 0, 0);
-    chassis.moveToPoint(0, 5, 4000);
-    chassis.waitUntilDone();
-}
-
-
-// void mill1left() {
-//     chassis.setPose(0, 0, 0);
-//     chassis.moveToPoint(0, 24, 4000);
-//     chassis.waitUntilDone();
-//     chassis.turnToHeading(-21, 4000);
-//     chassis.waitUntilDone();
-//     bottom_intake.move(127);
-//     //chassis.moveToPoint(0, 24, 4000);
-//     chassis.moveToPoint(-8, 45, 4000, {.maxSpeed=45});
-//     chassis.waitUntilDone();
-//     pros::delay(500);
-//     bottom_intake.move(0);
-//     chassis.turnToHeading(-128, 4000);
-//     chassis.waitUntilDone();
-//     chassis.moveToPoint(4, 52, 4000, {.forwards=false});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(127);
-//     top_intake.move(127);
-//     pros::delay(2000);
-//     // chassis.moveToPoint(-20, -4, 4000);
-
-
-// }
-
-
-// void odom() {
-//     chassis.setPose(0, 0, 0);
-//     chassis.turnToHeading(180, 4000);
-//     // chassis.moveToPoint(0, 12, 4000);
-// }
-
-// void left() {
-//     chassis.setPose(0, 0, 0);
-//     // chassis.turnToHeading(70, 4000);
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     chassis.moveToPoint(0, 35, 4000, {.maxSpeed=35});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-//     chassis.moveToPoint(0, 26, 4000, {.forwards=false});
-//     chassis.waitUntilDone();
-//     chassis.turnToHeading(57, 4000);
-//     chassis.waitUntilDone();
-//     scraper_piston.toggle();
-
-//     chassis.setPose(0, 0, 0);
-
-//     chassis.moveToPoint(0, 16.5, 1000, {.maxSpeed=50});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(80);
-//     top_intake.move(80);
-//     pros::delay(2000);
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-
-//     chassis.moveToPoint(0, -36.5, 4000, {.forwards=false});
-//     // scraper_piston.toggle();
-//     chassis.waitUntilDone();
-//     chassis.turnToHeading(137, 4000);
-//     chassis.waitUntilDone();
-
-//     chassis.setPose(0, 0, 0);
-
-
-//     // chassis.moveToPoint(0, -15, 4000, {.forwards=false});
-//     // chassis.waitUntilDone();
-//     // chassis.moveToPoint(0, 10, 2000, {.maxSpeed=70, .earlyExitRange=5});
-//     chassis.moveToPoint(0, 14, 1000, {.maxSpeed=130, .earlyExitRange=5});
-//     chassis.waitUntilDone();
-
-
-
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     pros::delay(600); //2500 for all balls
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-//     chassis.moveToPoint(0, -25, 1500, {.forwards=false, .earlyExitRange=5});
-//     chassis.waitUntilDone();
-
-//     top_left.toggle();
-// 	top_right.toggle();
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     pros::delay(5000);
-
-
-// }
-
-// void right() {
-//     chassis.setPose(0, 0, 0);
-
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     chassis.moveToPoint(0, 35, 4000, {.maxSpeed=35});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-//     chassis.moveToPoint(0, 28, 4000, {.forwards=false});
-//     chassis.waitUntilDone();
-
-//     chassis.turnToHeading(-62, 4000);
-//     chassis.waitUntilDone();
-//     // scraper_piston.toggle();
-
-//     chassis.setPose(0, 0, 0);
-//     chassis.moveToPoint(0, 12, 4000, {.maxSpeed=50});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(-100);
-//     top_intake.move(127);
-//     pros::delay(2000);
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-
-//     chassis.moveToPoint(0, -33.5, 4000, {.forwards=false});
-//     chassis.waitUntilDone();
-
-//     chassis.turnToHeading(-137, 4000);
-//     chassis.waitUntilDone();
-//     scraper_piston.toggle();
-//     pros::delay(200);
-
-//     chassis.setPose(0, 0, 0);
-
-//     chassis.moveToPoint(0, 16, 1000, {.maxSpeed=130, .earlyExitRange=8});
-//     chassis.waitUntilDone();
-
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     pros::delay(600); //2500 for all balls
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-//     chassis.moveToPoint(0, -14, 1500, {.forwards=false, .earlyExitRange=5});
-//     chassis.waitUntilDone();
-
-//     top_left.toggle();
-// 	top_right.toggle();
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     pros::delay(5000);
-
-
-
-// }
-
-// void sevenRight() {
-//     chassis.setPose(0, 0, 0);
-
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     chassis.moveToPoint(0, 35, 4000, {.maxSpeed=35});
-//     chassis.waitUntilDone();
-//     chassis.moveToPoint(0, 28, 4000, {.forwards=false});
-//     chassis.waitUntilDone();
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-
-//     chassis.turnToHeading(-62, 4000);
-//     chassis.waitUntilDone();
-//     chassis.setPose(0, 0, 0);
-
-//     // chassis.moveToPoint(0, 12, 4000, {.maxSpeed=50});
-//     // chassis.waitUntilDone();
-//     // bottom_intake.move(-100);
-//     // top_intake.move(127);
-//     // pros::delay(2000);
-//     // bottom_intake.move(0);
-//     // top_intake.move(0);
-
-//     chassis.moveToPoint(0, -33.5, 4000, {.forwards=false});
-//     chassis.waitUntilDone();
-
-//     chassis.turnToHeading(-135, 4000);
-//     chassis.waitUntilDone();
-//     scraper_piston.toggle();
-//     pros::delay(200);
-
-//     chassis.setPose(0, 0, 0);
-
-//     chassis.moveToPoint(0, 18, 1000, {.maxSpeed=130, .earlyExitRange=8});
-//     chassis.waitUntilDone();
-
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     pros::delay(600); //2500 for all balls
-//     bottom_intake.move(0);
-//     top_intake.move(0);
-//     chassis.moveToPoint(0, -14, 1500, {.forwards=false, .earlyExitRange=5});
-//     chassis.waitUntilDone();
-
-//     top_left.toggle();
-// 	top_right.toggle();
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     pros::delay(5000);
-
-// }
-
-
-
-// void skills() {
-//     chassis.setPose(0,0,0);
-//     chassis.moveToPoint(0, 27, 4000);
-
-//     chassis.turnToHeading(38, 1000);
-//     bottom_intake.move(127);
-//     top_intake.move(-127);
-//     //chassis.moveToPoint(15, 46, 5000,{.maxSpeed = 35});
-//     chassis.moveToPose(
-//         15,
-//         46,
-//         24,
-//         4000,
-//         {.lead = 0.3}
-
-//     );
-
-//   chassis.waitUntilDone();
-
-// }
+*/

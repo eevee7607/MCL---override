@@ -6,27 +6,34 @@
 
 extern pros::MotorGroup left_motor_group;
 extern pros::MotorGroup right_motor_group;
+extern pros::MotorGroup cascade;
+extern pros::MotorGroup cascadeDown;
+extern pros::Motor toggle;
+
+extern pros::Imu imu;
+extern pros::Rotation horizontal_rotation;
+extern pros::Rotation vertical_rotation;
+extern lemlib::OdomSensors sensors;
+extern pros::Distance backward_distance_sensor;
+extern pros::Distance clawdistance;
+
+
 
 extern pros::Distance left_distance;
 extern pros::Distance front_left_distance;
 extern double left_distance_offset;
 extern double front_left_distance_offset;
 
-extern pros::Motor bottom_intake;
-extern pros::Motor top_intake;
-
 extern lemlib::Chassis chassis;
 
 extern lemlib::ControllerSettings lateral_controller;
 extern lemlib::ControllerSettings angular_controller;
+extern lemlib::ExpoDriveCurve throttle_curve;
+extern lemlib::ExpoDriveCurve steer_curve;
 
 extern pros::Controller controller;
 
 extern pros::adi::AnalogIn potentiometer;
 
-extern pros::Rotation vertical_rotation;
-
-extern pros::adi::Pneumatics scraper_piston;
-extern pros::adi::Pneumatics descore;
-extern pros::adi::Pneumatics middlescore_piston;
-extern pros::adi::Pneumatics top_score;
+extern pros::adi::Pneumatics claw;
+extern pros::adi::Pneumatics roofToggle;
