@@ -3,8 +3,8 @@
 
 lemlib::MCLSettings settings(500);
 
-pros::MotorGroup left_motor_group({-11, 12, -13}, pros::MotorGears::blue);
-pros::MotorGroup right_motor_group({18, -19, 20}, pros::MotorGears::blue);
+pros::MotorGroup left_motor_group({-7, -8, -9}, pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({4, 3, 2}, pros::MotorGears::blue);
 
 // pros::Distance left_distance(0);
 // double left_distance_offset = 0.0; 
@@ -15,62 +15,67 @@ pros::MotorGroup right_motor_group({18, -19, 20}, pros::MotorGears::blue);
 pros::Motor bottom_intake(-10, pros::MotorGears::blue);
 pros::Motor top_intake(9, pros::MotorGears::blue);
 
+
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&left_motor_group, // left motor group
                               &right_motor_group, // right motor group
-                              10.95, // track width
+                              10.9, // track width
                               lemlib::Omniwheel::NEW_325,
-                              480, // drivetrain rpm
+                              450, // drivetrain rpm
                               1 // horizontal drift
 );
 
 // imu
-pros::Imu imu(1);
-pros::Rotation vertical_rotation(-17);
+pros::Imu imu(11);
+pros::Rotation vertical_rotation(19);
+pros::Rotation horizontal_rotation(18); 
+
 // vertical tracking wheel
-lemlib::TrackingWheel vertical_tracking_wheel(&vertical_rotation, lemlib::Omniwheel::NEW_275, 0.25);
+lemlib::TrackingWheel vertical_tracking_wheel(&vertical_rotation, lemlib::Omniwheel::NEW_2, 5.5);
+lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_rotation, lemlib::Omniwheel::NEW_2, 3.5);
+
 
 // odometry settings
 lemlib::OdomSensors sensors(&vertical_tracking_wheel, // vertical tracking wheel 1 &vertical_tracking_wheel
                             nullptr, // vertical tracking wheel 2
-                            nullptr, // horizontal tracking wheel 1
+                            &horizontal_tracking_wheel, // horizontal tracking wheel 1
                             nullptr, // horizontal tracking wheel 2
                             &imu // inertial sensor
 );
 
 // lateral PID controller
-lemlib::ControllerSettings lateral_controller(3.8, // proportional gain (kP)  //was 4
+lemlib::ControllerSettings lateral_controller(4.5, // proportional gain (kP)  //was 4
                                               0, // integral gain (kI)
-                                              24, // derivative gain (kD)    //was 10
+                                              0, // derivative gain (kD)    //was 10
                                               3, // anti windup
-                                              0.1, // small error range, in inches
-                                              200, // small error range timeout, in milliseconds
-                                              1, // large error range, in inches
+                                              1, // small error range, in inches
+                                              100, // small error range timeout, in milliseconds
+                                              2, // large error range, in inches
                                               500, // large error range timeout, in milliseconds
-                                              15 // maximum acceleration (slew)
+                                              20 // maximum acceleration (slew)
 );
 
 // angular PID controller
-lemlib::ControllerSettings angular_controller(1.82, // proportional gain (kP) 1.72
+lemlib::ControllerSettings angular_controller(2, // proportional gain (kP) 1.72
                                               0, // integral gain (kI)
-                                              12.5, // derivative gain (kD) // was 16
+                                              9, // derivative gain (kD) // was 16
                                               3, // anti windup
                                               1, // small error range, in degrees
-                                              200, // small error range timeout, in milliseconds
-                                              3, // large error range, in degrees
+                                              100, // small error range timeout, in milliseconds
+                                              1, // large error range, in degrees
                                               500, // large error range timeout, in milliseconds
-                                              15 // maximum acceleration (slew)
+                                              0 // maximum acceleration (slew)
 );
 
-lemlib::ExpoDriveCurve throttle_curve(15, // joystick deadband out of 127
-                                     15, // minimum output where drivetrain will move out of 127
-                                     1 // expo curve gain
+lemlib::ExpoDriveCurve throttle_curve(3, // joystick deadband out of 127
+                                     10, // minimum output where drivetrain will move out of 127
+                                     1.019 // expo curve gain
 ); // 1.03
 
 // input curve for steer input during driver control
-lemlib::ExpoDriveCurve steer_curve(15, // joystick deadband out of 127
-                                  15, // minimum output where drivetrain will move out of 127
-                                  1.005 // expo curve gain
+lemlib::ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
+                                  10, // minimum output where drivetrain will move out of 127
+                                  1.019 // expo curve gain
 ); // 1.03
 
 // create the chassis

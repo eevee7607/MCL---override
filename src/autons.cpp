@@ -169,12 +169,21 @@ void skills() {
 
 
 void test() {
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, 24, 1000);
+    chassis.waitUntilDone();
+    chassis.turnToPoint(-24, 24, 700);
+    chassis.waitUntilDone();
+    chassis.moveToPoint(-24, 24, 1000);
+    chassis.waitUntilDone();
+    /*
     chassis.setPose(24, -48, 0);
     chassis.moveToPoint(24, -24, 3000);
     chassis.waitUntilDone();
     // intake.store(40);
     // distanceResetLeft();
     // pros::delay(100000);
+    */
 }
 
 void right() {

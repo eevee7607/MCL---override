@@ -34,9 +34,9 @@ bool paused = false;
 // pros::Mutex mclPoseMtx;
 // pros::Mutex oldPoseMtx;
 
-pros::Distance left_distance(5);
-pros::Distance right_distance(6);
-pros::Distance front_distance(7);
+pros::Distance left_distance(17);
+pros::Distance right_distance(16);
+pros::Distance front_distance(15);
 
 // Motion Noise
 constexpr float SIGMA0_XY = 0.05f; // base noise (in)

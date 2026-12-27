@@ -89,8 +89,8 @@ void autonomous() {
     // }
 	// left();
 
-	skills();
-	// test();
+	//skills();
+	test();
 	// right9ball();
 	// fiveInch();
 	// left();
@@ -115,8 +115,8 @@ void opcontrol() {
 	//sc.hideSelector();
 
 	// right9ball();	
-	// test();
-	skills();
+	test();
+	//skills();
 	// chassis.setPose(-48, -48, 0);
 	
 
