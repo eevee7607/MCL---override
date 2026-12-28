@@ -14,13 +14,21 @@ extern pros::Imu imu;
 extern pros::Rotation horizontal_rotation;
 extern pros::Rotation vertical_rotation;
 extern lemlib::OdomSensors sensors;
-extern pros::Distance backward_distance_sensor;
+//dist reset
+enum Sensor { NONE = -1, FRONT, RIGHT, BACK, LEFT };
+void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left);
+
+extern pros::Distance backward_distance;
+extern pros::Distance left_distance;
+extern pros::Distance right_distance;
+extern pros::Distance front_distance;
 extern pros::Distance clawdistance;
 
 
 
-extern pros::Distance left_distance;
-extern pros::Distance front_left_distance;
+
+//extern pros::Distance left_distance;
+//extern pros::Distance front_left_distance;
 extern double left_distance_offset;
 extern double front_left_distance_offset;
 

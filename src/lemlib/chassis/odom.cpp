@@ -14,6 +14,7 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "particle.h"
+#include "devices.h"    //including bc this is where the distance sensors are declared
 
 // tracking thread
 pros::Task* trackingTask = nullptr;
@@ -34,9 +35,11 @@ bool paused = false;
 // pros::Mutex mclPoseMtx;
 // pros::Mutex oldPoseMtx;
 
-pros::Distance left_distance(17);
+/*
+pros::Distance left_distance(17);       //these are commented out bc they are now initialized in devices.h
 pros::Distance right_distance(16);
 pros::Distance front_distance(15);
+*/
 
 // Motion Noise
 constexpr float SIGMA0_XY = 0.05f; // base noise (in)

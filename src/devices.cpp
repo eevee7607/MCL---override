@@ -15,7 +15,10 @@ pros::MotorGroup cascadeDown{-6, 5};
 pros::MotorGroup cascade{ 5, -6, 10}; // port 10 is also the toggle motor below. flip to -10 if it fights 5/6
 pros::Motor toggle{-10};
 
-pros::Distance backward_distance_sensor(14);
+pros::Distance backward_distance(14);
+pros::Distance left_distance(17);
+pros::Distance right_distance(16);
+pros::Distance front_distance(15);
 pros::Distance clawdistance(12);
 
 
