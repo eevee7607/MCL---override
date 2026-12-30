@@ -679,7 +679,7 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/pros/serial.hpp include/devices.h include/main.h \
  include/lemlib/chassis/odom.hpp include/particle.h \
  include/liblvgl/lv_conf_internal.h include/liblvgl/misc/lv_area.h \
- include/screen.h include/autons.h include/intake.h
+ include/screen.h include/autons.h include/claw.h
 include/main.h:
 include/api.h:
 include/pros/adi.h:
@@ -1453,4 +1453,4 @@ include/liblvgl/lv_conf_internal.h:
 include/liblvgl/misc/lv_area.h:
 include/screen.h:
 include/autons.h:
-include/intake.h:
+include/claw.h:

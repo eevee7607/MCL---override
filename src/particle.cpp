@@ -22,6 +22,7 @@ constexpr float W_RAND  = 1-W_HIT; // Only for Gaussian
 // ---------- Sensor mounting: robot frame offsets (inches) ----------
 // Convention: robot frame x = right, y = forward.
 // These are measured from robot center to the sensor origin point.
+//NEEDS TO MATCH WITH DISTANCE RESET
 constexpr float FRONT_X_OFF = -4.27f;   //was -4.75f
 constexpr float FRONT_Y_OFF = 0.0f;     //was 7.0f
 

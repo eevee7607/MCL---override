@@ -29,10 +29,10 @@ void distance_offset(){
 	pros::lcd::print(3, "left: %.2f", left_distance.get());
 }
 
-constexpr double FIELD = 144.0;   // inner wall to wall, tune if needed
+constexpr double HALF_FIELD = 70.75;   // changed from 144.0 (the full length of the field) to 70.75 (half of the field) so the coordinates match with MCL
 
-// Pick which sensor reads each wall. Origin = close-left corner.
-// x: 0 = left wall, 144 = right wall. y: 0 = close wall, 144 = far wall.
+// Pick which sensor reads each wall. Origin = center of the field.
+// x: -70.75 = left wall, 70.75 = right wall. y: -70.75 = close wall, 70.75 = far wall.
 // Heading 0 = facing the far wall (LemLib standard).
 // Reads each assigned sensor once (robot must be still), then sets X/Y.
 // e.g. distanceReset(BACK, NONE, NONE, LEFT); // back sees close wall, left sees left wall
@@ -42,6 +42,7 @@ void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left)
                                &backward_distance, &left_distance};
     // sensor position from the tracking center (in): fwd = toward robot front, rgt = toward robot right
     // FRONT fwd and RIGHT rgt are measured on this robot, the rest are still TODO
+    //NEEDS TO MATCH WITH MCL
     const double fwd[4]   = {7.88, 3.5,  -5.03,  -0.5};
     const double rgt[4]   = {0.25, 4.55, -5.125, -4.75};
     const double mount[4] = {0, 90, 180, -90};   // direction each sensor faces vs. robot front
@@ -78,24 +79,24 @@ void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left)
         // The beam has to actually point at the wall you assigned (within ~25 deg of square)
         const double MIN_ALIGN = 0.9;
 
-        if (w == 0 && ca < -MIN_ALIGN)                  // close wall, y = 0
+        if (w == 0 && ca < -MIN_ALIGN)                  // close wall, y = -70.75
         {
-            ySum += (0 - d * ca) - fwd[i] * cos(th) + rgt[i] * sin(th);
+            ySum += (-HALF_FIELD - d * ca) - fwd[i] * cos(th) + rgt[i] * sin(th);
             yN++;
         }
-        else if (w == 1 && ca > MIN_ALIGN)              // far wall, y = 144
+        else if (w == 1 && ca > MIN_ALIGN)              // far wall, y = 70.75
         {
-            ySum += (FIELD - d * ca) - fwd[i] * cos(th) + rgt[i] * sin(th);
+            ySum += (HALF_FIELD - d * ca) - fwd[i] * cos(th) + rgt[i] * sin(th);
             yN++;
         }
-        else if (w == 2 && sa > MIN_ALIGN)              // right wall, x = 144
+        else if (w == 2 && sa > MIN_ALIGN)              // right wall, x = 70.75
         {
-            xSum += (FIELD - d * sa) - fwd[i] * sin(th) - rgt[i] * cos(th);
+            xSum += (HALF_FIELD - d * sa) - fwd[i] * sin(th) - rgt[i] * cos(th);
             xN++;
         }
-        else if (w == 3 && sa < -MIN_ALIGN)             // left wall, x = 0
+        else if (w == 3 && sa < -MIN_ALIGN)             // left wall, x = -70.75
         {
-            xSum += (0 - d * sa) - fwd[i] * sin(th) - rgt[i] * cos(th);
+            xSum += (-HALF_FIELD - d * sa) - fwd[i] * sin(th) - rgt[i] * cos(th);
             xN++;
         }
     }
@@ -106,6 +107,6 @@ void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left)
                         pose.theta);
 }
 
-// Pick which sensor reads each wall. Origin = close-left corner.
-// x: 0 = left wall, 144 = right wall. y: 0 = close wall, 144 = far wall.
+// Pick which sensor reads each wall. Origin = center of the field.
+// x: -70.75 = left wall, 70.75 = right wall. y: -70.75 = close wall, 70.75 = far wall.
 // Heading 0 = facing the far wall (LemLib standard).

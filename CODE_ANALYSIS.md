@@ -2,19 +2,17 @@
 
 What the robot code does today, and what looks like it won't work.
 
-**Scope:** `src/intake.cpp` is known to be unfinished, so its contents are not reviewed here. `src/devices.cpp` is treated as the correct description of the robot's hardware.
+**Scope:** the robot has no intake, and `intake.cpp` and `intake.h` have been deleted. `src/devices.cpp` is treated as the correct description of the robot's hardware.
 
-**How it was checked:** every `.cpp` file was run through the PROS compiler with the Makefile's flags. A trial build and partial link of everything except `main.cpp` and `intake.cpp` was also done outside the project. Nothing was uploaded or run on a robot.
+**How it was checked:** every `.cpp` file was run through the PROS compiler with the Makefile's flags. A full trial build and link was also done outside the project. Nothing was uploaded or run on a robot.
 
 ## Summary
 
-1. **The project still does not compile, but it is much closer.** Leaving `intake.cpp` aside, there are 9 errors: 1 in `autons.cpp` and 8 in `main.cpp`.
-2. **`autons.cpp` needs one line:** `#include "claw.h"`. With it, the file compiles.
-3. **`main.cpp` still uses six devices that no longer exist:** `bottom_intake`, `top_intake`, `scraper_piston`, `descore`, `middlescore_piston` and `top_score`.
-4. **`distanceReset()` and MCL use different coordinates.** One puts (0, 0) at the corner of the field, the other at the center. This compiles, but the robot's position will be wrong.
-5. **The project now has two different sets of distance sensor positions.** `distanceReset.cpp` and `particle.cpp` disagree by almost 8 inches for the front sensor.
-6. **`autoClamp()` is not really in use yet.** It must run in a loop, but it is only called once, in `test()`.
-7. **The driver has no control of the cascade, claw, toggle or roof toggle.**
+1. **The project compiles and links, and the driver controls are in place.** The driver can now use the drivetrain, cascade, claw, toggle and roof toggle.
+2. **`test()` still runs at the start of driver control.** After an autonomous period, it closes the claw as the driver takes over.
+3. **The autons still don't use MCL's coordinates.** No routine starts from the robot's real position on the field.
+4. **There are still two different sets of distance sensor positions.** `distanceReset.cpp` and `particle.cpp` disagree by almost 8 inches for the front sensor.
+5. **Setting the position can collide with the tracking task,** which could cause an occasional crash.
 
 ### Fixed since the last analysis
 
@@ -22,31 +20,13 @@ What the robot code does today, and what looks like it won't work.
 - `autoClamp()` and the other claw functions are in `claw.cpp` and `claw.h`, identical to the `7405B` versions.
 - All five distance sensors are now defined in `devices.cpp`. `odom.cpp` uses those instead of creating its own.
 - `front_left_distance` is no longer declared.
-
-## What stops it compiling
-
-### `autons.cpp`: 1 error
-
-| Line | Problem | Fix |
-|---|---|---|
-| 195 | `autoClamp` was not declared | Add `#include "claw.h"` at the top |
-
-### `main.cpp`: 8 errors, all from devices that don't exist
-
-| Device | Lines in `main.cpp` |
-|---|---|
-| `bottom_intake` | 206 |
-| `top_intake` | 207 |
-| `scraper_piston` | 170 |
-| `descore` | 125, 144, 176 |
-| `middlescore_piston` | 139, 180 |
-| `top_score` | 138, 149 |
-
-These belonged to the previous robot. **Don't bring back their old definitions:** motor ports 9 and 10 and piston ports G and H are now used by other devices. The compiler reports only the first use of `descore`.
-
-### Keeping `intake.cpp` out of the build
-
-PROS builds every `.cpp` file in `src/`, so **nothing can be uploaded while an unfinished `intake.cpp` is there.** Until it is ready, either comment out its contents or rename it (for example `intake.cpp.txt`). Then also remove `intake.initialize()` at `main.cpp:30`, or the project will not link.
+- `intake.cpp` and `intake.h` have been deleted.
+- `autons.cpp` includes `claw.h` instead of `intake.h`.
+- The remaining intake references and old device code in `main.cpp` have been removed or commented out.
+- `distanceReset()` now puts (0, 0) at the field center and uses the same wall positions as MCL.
+- The cascade's brake mode and zero position now apply to all three motors, except at `autons.cpp:81`.
+- The driver loop works again, including its delay. It is the same as the one in `7405B`.
+- `autoClamp()` now runs on every pass of the driver loop, and the claw and cascade buttons work correctly with the automatic lift.
 
 ## What the code does
 
@@ -67,7 +47,7 @@ This is a VEX V5 project using PROS 4.2.1 and a modified copy of LemLib. The mod
 
 ### Startup: `initialize()`
 
-Resets the vertical tracking wheel, starts the LCD, calibrates the IMU, starts position tracking and the intake task, then updates the LCD every 100 ms with the MCL position, heading, wheel-only ("OLD") position, calculation time in microseconds, and front sensor confidence.
+Resets the vertical tracking wheel, starts the LCD, calibrates the IMU, starts position tracking, then updates the LCD every 100 ms with the MCL position, heading, wheel-only ("OLD") position, calculation time in microseconds, and front sensor confidence.
 
 ### Autonomous: `autonomous()`
 
@@ -84,7 +64,18 @@ The routines drive to a point, move the cascade to a preset position, and toggle
 
 ### Driver control: `opcontrol()`
 
-Runs `test()` first, then loops every 20 ms. Left stick Y drives and right stick X turns (scaled to 90%). Every button (L1, L2, R1, R2, Y and Right) controls a device from the old robot.
+Runs `test()`, sets the drivetrain and cascade to coast when stopped, then loops every 15 ms:
+
+| Control | Action |
+|---|---|
+| Left stick Y, right stick X | Drive and turn |
+| L2 / L1 (hold) | Run the cascade in the positive / negative direction (negative is up, according to `claw.h`) |
+| R1 | Open or close the claw |
+| R2 (hold) | Run the toggle motor |
+| A | Turn automatic clamping on or off (short rumble = on, long = off) |
+| B | Open or close the roof toggle |
+
+`autoClamp()` runs on every pass. After an automatic clamp, the cascade stays under automatic control until the driver presses L1 or L2.
 
 ### Automatic clamping: `autoClamp()`
 
@@ -100,7 +91,7 @@ It then raises the cascade by 100 units. It checks once and returns immediately,
 
 ### Position correction: `distanceReset(close, far, right, left)`
 
-You choose which sensor faces each wall, or `NONE`. It reads each one, works out the robot's x and/or y, and calls `chassis.setPose()`. The robot must be still. A sensor with no valid reading is skipped after 500 ms, with no warning.
+You choose which sensor faces each wall, or `NONE`. It reads each one, works out the robot's x and/or y, and calls `chassis.setPose()`. Coordinates are measured from the field center, with the walls at -70.75 and 70.75, the same as MCL. The robot must be still. A sensor with no valid reading is skipped after 500 ms, with no warning.
 
 `distanceReset(BACK, NONE, NONE, NONE)`, as used in the autons, corrects **y only**. x stays as it was.
 
@@ -117,78 +108,89 @@ MCL keeps 500 guesses ("particles") of where the robot is. About every 10 ms it:
 
 Heading comes only from the IMU. The back sensor is used by `distanceReset()` but not by MCL.
 
-## Problems that remain after it compiles
+## Problems to fix
 
 ### High priority
 
-**1. The autons, `distanceReset()` and MCL don't agree on where (0, 0) is.**
+Fix these before a match, or before relying on the autons.
 
-| Code | Where (0, 0) is | Field range |
+**1. `test()` runs at the start of driver control** (`main.cpp:118`). It resets the position to (0, 0, 0) and toggles the claw. The claw starts closed, so `test()` in autonomous opens it, and `test()` again in driver control closes it. Delete this line.
+
+**2. The autons don't use MCL's coordinates.** MCL and `distanceReset()` both put (0, 0) at the field center, with walls at ±70.75 inches.
+
+| Routine | Starts at | Problem |
 |---|---|---|
-| MCL (`particle.cpp:6-9`) | Field center | -70.75 to 70.75 |
-| `distanceReset()`, `loader3pin()`, `skills2()` | Close-left corner | 0 to 144 |
-| `skills()`, `loaderSide()`, `farSide()`, `test()` | The robot's starting spot | Depends on the start |
+| `loader3pin()`, `skills2()` (`autons.cpp:9, 79`) | (73, 0) | Outside the walls |
+| `skills()`, `loaderSide()`, `farSide()`, `test()` | (0, 0) | Tells MCL the robot is at the field center |
 
-- **`loader3pin()` and `skills2()`** start at x = 73, which MCL considers outside the field. It moves outside particles to *random* places (`particle.cpp:77-80`), so the reported position would jump to roughly the field center almost at once. `distanceReset()` can't fix this: it leaves x alone here, and any corner-based position above 70.75 is also "outside".
-- **The routines starting at (0, 0)** tell MCL the robot is at the field center. The sensor readings won't match, so the position gets pulled away from the auton's coordinates.
-- **The field sizes differ too:** 144 inches in `distanceReset()` and 141.5 in MCL. Measure the real field and use one number.
+- **Starting at x = 73:** MCL moves any particle outside the walls to a *random* place (`particle.cpp:77-81`), so the reported position would jump to roughly the field center almost at once. `distanceReset(BACK, NONE, NONE, NONE)` can't fix this, because it only corrects y.
+- **Starting at (0, 0):** the sensor readings won't match the field center, so MCL pulls the position away from the auton's coordinates.
 
-If you choose field-center coordinates, `distanceReset()` should subtract half the field size from the x and y it calculates, and the auton points must be converted as well. `toggleMCL()` is not a workaround, because the outside-the-field check still runs while MCL is paused.
+Each routine needs its real starting position, measured from the field center, and its target points converted to match:
 
-**2. The two sets of sensor positions disagree.** Inches from the tracking center, written as (right, forward):
+| Routine | New x | New y |
+|---|---|---|
+| `loader3pin()`, `skills2()` | old x - 73 + real starting x | old y - 70.75 |
+| Those starting at (0, 0) | old x + real starting x | old y + real starting y |
 
-| Sensor | MCL (`particle.cpp:25-32`) | `distanceReset.cpp:45-46` | Biggest difference |
+The second row only works if the robot starts out facing the far wall. If it faces another way, the points and headings must be rotated too. `toggleMCL()` is not a workaround, because the outside-the-walls check still runs while MCL is paused.
+
+**3. The two sets of sensor positions disagree.** Inches from the tracking center, written as (right, forward):
+
+| Sensor | MCL (`particle.cpp:26-33`) | `distanceReset.cpp:46-47` | Biggest difference |
 |---|---|---|---|
 | Front | (-4.27, 0) | (0.25, 7.88) | 7.9 in |
 | Right | (4.53, 0) | (4.55, 3.5) | 3.5 in |
 | Left | (-4.53, 0) | (-4.75, -0.5) | 0.5 in |
 
-With the front value, MCL would misjudge the distance to the wall ahead by almost 8 inches. A comment in `distanceReset.cpp` says only the front "forward" and right "right" values were measured. Measure the rest, including the back sensor, and keep one shared set of numbers.
+With the front value, MCL would misjudge the distance to the wall ahead by almost 8 inches. A comment in `distanceReset.cpp` says only the front "forward" and right "right" values were measured. Measure the rest, including the back sensor, and use the same numbers in both files.
 
-**3. `test()` runs at the start of driver control** (`main.cpp:119`). It resets the position and toggles the claw. The claw starts closed, so `test()` in autonomous opens it, and `test()` again in driver control closes it.
-
-**4. `autoClamp()` needs to be in a loop.** In `test()` it checks once, straight after the claw is told to open, so it only works if something is already within 55 mm. In driver control, call it on every pass of the main loop. In an auton, call it repeatedly while driving toward the pin.
-
-**5. Cascade settings only reach one of its three motors.** On a motor group, `set_brake_mode()` and `set_zero_position()` affect only the first motor (port 5) by default. Ports 6 and 10 keep their old brake mode and zero position. The `_all` versions affect every motor. Used at `autons.cpp:10, 80, 201, 202, 314, 315, 421, 424`.
-
-**6. The cascade and toggle share port 10.** The configuration is taken as correct, but it has effects elsewhere: every `cascade.move_absolute()` also drives the toggle motor. In `skills()`, `toggle.move(-127)` spins port 10 for 375 ms just before a cascade move, so that motor starts from a different position than ports 5 and 6.
-
-**7. Setting the position can collide with tracking.** `chassis.setPose()` clears and rebuilds the particle list while the tracking task may be using it, and there is no lock (the mutexes are commented out at `odom.cpp:35-36`). This could cause an occasional crash or bad position that is hard to reproduce. `distanceReset()` calls `setPose()` too, so this can now happen in the middle of a routine.
+**4. Setting the position can collide with tracking.** `chassis.setPose()` clears and rebuilds the particle list while the tracking task may be using it, and there is no lock (the mutexes are commented out at `odom.cpp:35-36`). This could cause an occasional crash or bad position that is hard to reproduce. Every auton calls `setPose()`, and `distanceReset()` calls it again.
 
 ### Medium priority
 
-**8. `clawInit()` is never called.** It sets the cascade's zero position on all three motors, and `autoClamp()` relies on that to know when the cascade is at the bottom. Call it in `initialize()`, with the lift fully down.
+These can cause wrong behavior in some situations.
 
-**9. The driver code must work with the automatic lift.** When you add cascade buttons, don't call `cascade.move(0)` while `clawLiftActive()` is true, or the lift after a clamp will be cancelled. Use `clawToggle()` for the claw button instead of `claw.toggle()`; otherwise the claw may close again right after the driver opens it. `7405B/src/main.cpp` has a working example.
+**5. `clawInit()` is never called.** It sets the cascade's zero position on all three motors. `autoClamp()` uses that zero to decide whether the cascade is at the bottom, and it now runs throughout driver control. If the zero is wrong, automatic clamping may not work, or may work at the wrong height. Call `clawInit()` in `initialize()`, with the lift fully down.
 
-**10. A failed IMU calibration would break the heading.** The fallback compares the vertical tracking wheel (offset 5.5) with the right drive motors (offset 5.45) and divides by the difference, 0.05 (`odom.cpp:174-175`). Tiny differences would become huge heading changes.
+**6. The autons don't really use `autoClamp()`.** Only `test()` calls it, once, straight after telling the claw to open. It would only clamp something already within 55 mm. To use it in an auton, call it repeatedly while driving toward the pin.
 
-**11. Some position resets don't last.** `chassis.setPose(Pose)` and `resetLocalPosition()` don't move the particles, so x and y return to the old values on the next update. Use `setPose(x, y, theta)`. Nothing calls the other two today.
+**7. One cascade setting still reaches only one motor.** `autons.cpp:81`, in `skills2()`, uses `set_brake_mode()`, which affects only the first motor (port 5). Use `set_brake_mode_all()`, as the other routines do.
+
+**8. The cascade and toggle share port 10.** The configuration is taken as correct, and the driver code allows for it, but `skills()` does not. There, `toggle.move(-127)` spins port 10 for 375 ms *after* the cascade is zeroed (`autons.cpp:202-207`), so that motor starts its next move from a different position than ports 5 and 6. Zero the cascade after moving the toggle instead.
+
+**9. A failed IMU calibration would break the heading.** The fallback compares the vertical tracking wheel (offset 5.5) with the right drive motors (offset 5.45) and divides by the difference, 0.05 (`odom.cpp:174-175`). Tiny differences would become huge heading changes.
 
 ### Low priority
 
-- **`distance_offset()` would print nonsense** (`distanceReset.cpp:25-30`). It prints whole numbers using `%.2f`; use `%d`. Nothing calls it today.
-- **Negative speed:** `cascade.move_absolute(100, -127)` and similar (`autons.cpp:220, 244, 336, 360`). The second value is a maximum speed in RPM, and the target position sets the direction. Use a positive number.
-- **Speed limit not kept:** within 7.5 inches of a target, `moveToPoint` raises the limit to at least 60, so `.maxSpeed = 10` at `autons.cpp:104` won't hold.
+These have a small effect, or none today.
+
+- **The joystick curves are no longer used.** The driver loop sends the raw joystick values to the motors, so `throttle_curve` and `steer_curve` do nothing. To use them, call `chassis.arcade(dir, turn)` instead of the two `move()` lines (`main.cpp:140-141`).
+- **The cascade is set to coast in driver control** (`main.cpp:132`). If the lift sinks when the buttons are released, use `pros::E_MOTOR_BRAKE_HOLD`.
+- **Two unused motor groups:** `left_mg` and `right_mg` (`main.cpp:133-134`) list ports used by a distance sensor (16) and a tracking wheel (19), and by motors that already belong to other groups (7 and 10). They do nothing as written, but should be deleted so nobody uses them by mistake.
+- **Negative speed:** `cascade.move_absolute(100, -127)` and similar (`autons.cpp:221, 245, 337, 361`). The second value is a maximum speed in RPM, and the target position sets the direction. Use a positive number.
+- **Speed limit not kept:** within 7.5 inches of a target, `moveToPoint` raises the limit to at least 60, so `.maxSpeed = 10` at `autons.cpp:105` won't hold.
+- **Some position resets don't last:** `chassis.setPose(Pose)` and `resetLocalPosition()` don't move the particles, so x and y return to the old values on the next update. Use `setPose(x, y, theta)`. Nothing calls the other two today.
 - **"OLD" position on the LCD:** starts at (-48, -48) and ignores `setPose()`, so it can't be compared directly with the MCL position.
 - **MCL ignores field objects:** it only knows about walls. A goal, pin or robot in front of a sensor looks like a wrong wall distance.
 - **Speed estimates:** they assume exactly 10 ms per update, but the real time is 10 ms plus the calculation time.
+- **`distance_offset()` would print nonsense** (`distanceReset.cpp:25-30`). It prints whole numbers using `%.2f`; use `%d`. Nothing calls it today.
 
 ## Leftovers to clean up
 
 None of these cause an error today.
 
 - **Declared but not defined; using one would cause a linker error:** `left_distance_offset` and `front_left_distance_offset` in `devices.h`; `right()`, `right9ball()`, `left()`, `fiveInch()` and `distanceResetLeft()` in `autons.h`.
-- **Don't uncomment `devices.cpp:9`.** `left_distance` is now defined at line 18, so it would be defined twice.
+- **Don't uncomment `devices.cpp:9`.** `left_distance` is now defined at line 19, so it would be defined twice.
+- **Old robot code in `autons.cpp`:** the commented-out `skills()` at the bottom of the file still uses the old intake motors and pistons. It has no effect and can be deleted.
+- **Old robot code in `main.cpp`:** the commented-out block at lines 219-299, and the unused variables at lines 11-16. **Don't bring back the old device definitions:** motor ports 9 and 10 and piston ports G and H are now used by other devices.
 - **Unused devices:** `cascadeDown` and `potentiometer`.
 - **`distanceReset.cpp`:** `#pragma once` belongs only in header files (harmless compiler warning), and `on_center_button()` is unused.
 
 ## Suggested order of fixes
 
-1. Add `#include "claw.h"` to `autons.cpp`.
-2. Keep `intake.cpp` out of the build for now, and remove `intake.initialize()` from `main.cpp`.
-3. Remove the old device code from `opcontrol()`, along with the call to `test()`.
-4. Add driver controls for the cascade, claw, toggle and roof toggle, with `autoClamp()` in the loop and `clawInit()` in `initialize()`. **The project should build at this point.**
-5. Measure the distance sensor positions and use the same numbers in both files.
-6. Choose one coordinate system and convert `distanceReset()` and the autons to it.
-7. Use the `_all` functions for the cascade, and protect the particle list with a mutex.
+1. Delete the call to `test()` in `opcontrol()`, and call `clawInit()` in `initialize()`.
+2. Protect the particle list with a mutex.
+3. Measure the distance sensor positions and use the same numbers in both files.
+4. Measure where the robot starts for each routine, then convert the starting positions and target points.
+5. Use `set_brake_mode_all()` at `autons.cpp:81`, and zero the cascade after the toggle moves in `skills()`.

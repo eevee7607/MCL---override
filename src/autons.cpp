@@ -1,13 +1,14 @@
-#include "main.h"
+//#include "main.h"
 #include "devices.h"
-#include "lemlib/chassis/odom.hpp"
-#include "intake.h"
+//#include "lemlib/chassis/odom.hpp"
+#include "claw.h"
 
 void loader3pin(){
-    roofToggle.toggle();
+    roofToggle.toggle();    
+    //need to update the starting point bc it doen't work with MCL
     chassis.setPose(73, 0, 0); 
     
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
+    cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);     
               // heading must be the real field heading (0 = facing far wall)
     distanceReset(BACK, NONE, NONE, NONE);
     pros::delay(200);
@@ -74,7 +75,7 @@ void loader3pin(){
 
 
 void skills2(){
-    
+    //need to update the starting point bc it doen't work with MCL
     chassis.setPose(73, 0, 0); 
     roofToggle.toggle();
     cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
@@ -182,7 +183,7 @@ void skills2(){
     pros::delay(200);
     claw.toggle();
     pros::delay(200);
-    /**/
+    */
     
 
 
@@ -198,8 +199,8 @@ void skills() {
     
     //goes to the goal to place first pin
     chassis.setPose(0,0,0);
-    cascade.set_zero_position(0);
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    cascade.set_zero_position_all(0);
+    cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
     
     toggle.move(-127);
     pros::delay(375);
@@ -311,8 +312,8 @@ void loaderSide() {
     //goes to the goal to place first pin
     roofToggle.toggle();
     chassis.setPose(0,0,0);
-    cascade.set_zero_position(0);
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    cascade.set_zero_position_all(0);
+    cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
     
     // toggle.move(-127);
     pros::delay(200);
@@ -418,10 +419,10 @@ void farSide(){
     //score first pin
     roofToggle.toggle();
     chassis.setPose(0,0,0);
-    cascade.set_zero_position(0);
+    cascade.set_zero_position_all(0);
     //cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     //toggle.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     // toggle.move(-110);
     pros::delay(100);   //was 700
     // toggle.move(0);
