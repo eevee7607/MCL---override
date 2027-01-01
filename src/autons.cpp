@@ -78,7 +78,7 @@ void skills2(){
     //need to update the starting point bc it doen't work with MCL
     chassis.setPose(73, 0, 0); 
     roofToggle.toggle();
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
+    cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);     
               // heading must be the real field heading (0 = facing far wall)
     distanceReset(BACK, NONE, NONE, NONE);
     pros::delay(200);

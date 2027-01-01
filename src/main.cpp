@@ -24,6 +24,8 @@ void initialize() {
 	vertical_rotation.reset();
 	pros::lcd::initialize();
     chassis.calibrate();
+	cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+	clawInit();
 	controller.clear();
 	controller.set_text(0, 0, "Blub Blub");
 	// sc.initialize();
@@ -110,7 +112,17 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 
+// TEMPORARY TEST (1 of 2) - delete with src/odomLockTest.cpp
+void runOdomLockTest();
+
 void opcontrol() {
+	// TEMPORARY TEST (2 of 2) - hold X + UP while driver control starts. Restart the program afterwards to drive.
+	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_UP)) {
+		runOdomLockTest();
+		return;
+	}
+	// END TEMPORARY TEST
+
 	// sc.state = RobotState::DRIVER;
 	//sc.hideSelector();
 

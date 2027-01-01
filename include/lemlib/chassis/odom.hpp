@@ -64,6 +64,11 @@ void update();
  */
 void init();
 
+/**
+ * @brief Rebuild the particles around the current pose
+ *
+ * Only setPose() should call this, because it holds the lock this needs.
+ */
 void initParticles();
 
 std::uint32_t getCalculationTime();

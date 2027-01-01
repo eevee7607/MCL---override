@@ -32,8 +32,10 @@ std::uint32_t updateTime = 0;
 std::uint32_t prev_time = 0;
 std::uint32_t frontConf = 0;
 bool paused = false;
-// pros::Mutex mclPoseMtx;
-// pros::Mutex oldPoseMtx;
+// Protects particles, odomPose, odomSpeed, odomLocalSpeed and oldOdomPoseCalculation.
+// Not recursive: code that holds it must not call getPose(), setPose() or anything else that takes it.
+// Don't delay, print or start a motion while holding it.
+pros::Mutex odomMutex;
 
 /*
 pros::Distance left_distance(17);       //these are commented out bc they are now initialized in devices.h
@@ -79,32 +81,39 @@ void lemlib::setSensors(lemlib::OdomSensors sensors, lemlib::Drivetrain drivetra
 }
 
 lemlib::Pose lemlib::getPose(bool radians) {
+    std::lock_guard<pros::Mutex> lock(odomMutex);
     lemlib::Pose copy = odomPose;
     if (radians) return copy;
     else return lemlib::Pose(copy.x, copy.y, radToDeg(copy.theta));
 }
 
 lemlib::Pose lemlib::getOldPose() {
+    std::lock_guard<pros::Mutex> lock(odomMutex);
     lemlib::Pose copy = oldOdomPoseCalculation;
     return copy;
 }
 
 void lemlib::setPose(lemlib::Pose pose, bool radians) {
+    std::lock_guard<pros::Mutex> lock(odomMutex);
     if (radians) odomPose = pose;
     else odomPose = lemlib::Pose(pose.x, pose.y, degToRad(pose.theta));
+    initParticles(); // under the same lock, so the pose and particles always change together
 }
 
 lemlib::Pose lemlib::getSpeed(bool radians) {
+    std::lock_guard<pros::Mutex> lock(odomMutex);
     if (radians) return odomSpeed;
     else return lemlib::Pose(odomSpeed.x, odomSpeed.y, radToDeg(odomSpeed.theta));
 }
 
 lemlib::Pose lemlib::getLocalSpeed(bool radians) {
+    std::lock_guard<pros::Mutex> lock(odomMutex);
     if (radians) return odomLocalSpeed;
     else return lemlib::Pose(odomLocalSpeed.x, odomLocalSpeed.y, radToDeg(odomLocalSpeed.theta));
 }
 
 lemlib::Pose lemlib::estimatePose(float time, bool radians) {
+    // don't lock odomMutex here: the two getters below each take it
     // get current position and speed
     Pose curPose = getPose(true);
     Pose localSpeed = getLocalSpeed(true);
@@ -158,6 +167,8 @@ void lemlib::update() {
     // 2. Vertical tracking wheels
     // 3. Inertial Sensor
     // 4. Drivetrain
+    // Lock from before the old heading is read until the new pose is written, so a setPose() in between isn't lost
+    std::lock_guard<pros::Mutex> lock(odomMutex);
     float heading = odomPose.theta;
     // calculate the heading using the horizontal tracking wheels
     if (odomSensors.horizontal1 != nullptr && odomSensors.horizontal2 != nullptr)
@@ -412,6 +423,7 @@ void lemlib::init() {
     }
 }
 
+// The caller must already hold odomMutex
 void lemlib::initParticles() {
     particles.clear();
     particles.reserve(mclSettings.particleCount);

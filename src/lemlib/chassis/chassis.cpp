@@ -97,9 +97,7 @@ void lemlib::Chassis::calibrate(bool calibrateImu) {
 }
 
 void lemlib::Chassis::setPose(float x, float y, float theta, bool radians) {
-    lemlib::setPose(lemlib::Pose(x, y, theta), radians);
-    
-    initParticles();
+    lemlib::setPose(lemlib::Pose(x, y, theta), radians); // also rebuilds the particles
 }
 
 void lemlib::Chassis::setPose(Pose pose, bool radians) { lemlib::setPose(pose, radians); }
